@@ -617,11 +617,11 @@ async function fetchHandler(request, env) {
 
     // Domain split (14 Dec 2026): nexusbot.in = Xtranslate, zero0.in = Xyz RPC.
         const host = url.hostname;
-    const isZero0 = true;
-    if (path === "/" || path === "/rpc" || path.startsWith("/rpc/")) {
-      if (path !== "/") return Response.redirect(url.origin + "/", 301);
-      return new Response(DASHBOARD_HTML, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", ...SEC_HEADERS } });
-    }
+    if (isZero0 && (path === "/rpc" || path.startsWith("/rpc/")))
+      return Response.redirect("https://zero0.in/", 301);
+    if (isZero0 && (path === "/auth/login" || path === "/auth/logout" || path === "/auth/callback"))
+      return Response.redirect("https://zero0.in" + (path === "/auth/callback" ? "/auth/login" : path), 301);
+    if (isZero0 && /^\/u\//.test(path))
     if (path === "/manifest.webmanifest" && request.method === "GET")
       return new Response(JSON.stringify({
         name: "Xyz Tarikul RPC", short_name: "Xyz Tarikul RPC",
