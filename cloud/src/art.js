@@ -24,13 +24,66 @@ const paths = {
 export const icons = Object.fromEntries(Object.entries(paths).map(([id,d])=>[id,
   `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`]));
  
+// Custom logo picture (embedded JPEG, split into short lines on purpose).
+const PIC = "data:image/jpeg;base64," + [
+  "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",
+].join("");
+ 
 // Xyz RPC logo: lavender cat face (owner-supplied artwork, traced to
 // clean SVG shapes) on the dark tile. Same artwork as assets/logo.svg,
 // /logo.svg, /favicon.svg and every header/avatar mascot.
-export const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Xyz RPC logo"><title>Xyz RPC</title><rect width="64" height="64" rx="14" fill="#100f20"/><g transform="translate(7 10) scale(1.25)"><path fill="#c4b6ff" d="M5.5 6Q5 4 7.5 5L13 9Q20 7.5 27 9L32.5 5Q35 4 34.5 6L35 18Q35 31 20 31Q5 31 5 18Z"/><ellipse cx="12" cy="18.5" rx="1.3" ry="2.3" fill="#22183c"/><ellipse cx="28" cy="18.5" rx="1.3" ry="2.3" fill="#22183c"/><path stroke="#22183c" fill="none" stroke-width="1.7" stroke-linecap="round" d="M17.8 22Q19 23.8 20 22.4Q21 23.8 22.2 22"/><path stroke="#f2a0c4" stroke-width="2.2" stroke-linecap="round" d="M7.5 22.5h3m19 0h3"/></g></svg>`;
+export const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" role="img" aria-label="Xyz RPC logo"><title>Xyz RPC</title><defs><clipPath id="lgc"><rect width="64" height="64" rx="14"/></clipPath></defs><image clip-path="url(#lgc)" width="64" height="64" preserveAspectRatio="xMidYMid slice" href="${PIC}" xlink:href="${PIC}"/></svg>`;
 export const logo = LOGO_SVG;
  
-export const mascot = `<svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#c4b6ff" d="M5.5 6Q5 4 7.5 5L13 9Q20 7.5 27 9L32.5 5Q35 4 34.5 6L35 18Q35 31 20 31Q5 31 5 18Z"/><ellipse cx="12" cy="18.5" rx="1.3" ry="2.3" fill="#22183c"/><ellipse cx="28" cy="18.5" rx="1.3" ry="2.3" fill="#22183c"/><path stroke="#22183c" fill="none" stroke-width="1.7" stroke-linecap="round" d="M17.8 22Q19 23.8 20 22.4Q21 23.8 22.2 22"/><path stroke="#f2a0c4" stroke-width="2.2" stroke-linecap="round" d="M7.5 22.5h3m19 0h3"/></svg>`;
+export const mascot = `<svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="mcc"><circle cx="20" cy="20" r="20"/></clipPath></defs><image clip-path="url(#mcc)" width="40" height="40" preserveAspectRatio="xMidYMid slice" href="${PIC}"/></svg>`;
  
 function landscape(){
   let seed=83;
