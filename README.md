@@ -17,7 +17,7 @@ supposed to work.
 
 ## Why not a cloud RPC service?
 
-| | Cloud RPC services | Xyz RPC |
+| | Cloud RPC services | Xyz Tarikul RPC |
 |---|---|---|
 | Price | Free tier + ₹79–129/month plans | **Free forever** |
 | Login | Discord OAuth to their server | **None — no token ever** |
@@ -55,21 +55,6 @@ free-tier math: [`cloud/README.md`](cloud/README.md).
    copy the **Application ID**.
    - Optional: **Rich Presence → Art Assets** → upload images. The asset
      *key* (e.g. `logo`) is what you put in `large_image` / `small_image`.
-2. **Install and configure:**
-
-   ```bash
-   git clone https://github.com/er-sunny-me/xyz-rpc.git
-   cd xyz-rpc
-   pip install -r requirements.txt
-   cp config.example.json config.json   # then put your Application ID in it
-   ```
-
-3. **Run it** (Discord desktop app must be open):
-
-   ```bash
-   python main.py                 # activity on, hot-reloads config edits
-   python main.py dashboard       # + web UI at http://127.0.0.1:8767
-   ```
 
 ## Dashboard
 
@@ -272,6 +257,4 @@ The dashboard is one embedded HTML file, no CDN, bound to `127.0.0.1`.
 ## License
 
 GPLv3 — use it, change it, share it, but keep your version open source
-under the same license. See [LICENSE](LICENSE). Built by
-[er-sunny-me](https://github.com/er-sunny-me) · [YouTube](https://www.youtube.com/@xyzzz-ai)
-· [Discord](https://discord.gg/YTW8A4EvrQ)
+under the same license. See [LICENSE](LICENSE). Built by Tarikul 
