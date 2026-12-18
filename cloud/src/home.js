@@ -21,7 +21,7 @@ const faq=[
   ["Can I host my own copy?",`Yes. Xyz RPC is open source. Follow the <a href="${source}/tree/main/cloud">Cloudflare setup guide</a> to deploy your own instance.`],
 ];
 export const header=`<header class="topbar"><div class="topbar-in">
-<a class="logo" href="#home" onclick="openHome();return false">${mascot}Xyz RPC</a>
+<a class="logo" href="#home" onclick="openHome();return false">${mascot}Xyz Tarikul RPC</a>
 <nav class="siteNav"><a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="${source}">GitHub ↗</a></nav>
 <a id="top_guest" class="cta small" href="/auth/login">Sign in</a>
 <button id="nav_dash" class="btn primary hidden" onclick="openDashboard()">Dashboard →</button>
