@@ -20,6 +20,7 @@ crons = ["*/2 * * * *"]
 
 [[kv_namespaces]]
 binding = "RPC_KV"
+id = "eb3818b8f3324f3d89d0afbe54a3c427"
 
 [vars]
 AI_RPM = "6"
