@@ -5,7 +5,7 @@ import {header, landing} from "./home.js";
 import {icons} from "./art.js";
 export const DASHBOARD_HTML = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Xyz RPC — 24/7 Discord Rich Presence</title>
+<title>Xyz Tarikul RPC — 24/7 Discord Rich Presence</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0b0d12">
