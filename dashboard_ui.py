@@ -35,7 +35,7 @@ display:flex;align-items:center;justify-content:center;font-size:26px;float:left
 @media(max-width:560px){.rotrow{grid-template-columns:1fr 1fr 70px auto}}
 small{color:var(--muted)}
 </style></head><body><div class="wrap">
-<h1>🌹 Xyz RPC</h1>
+<h1> Xyz Tarikul RPC</h1>
 <div class="sub">Local &amp; open source — no login, no token, no cloud.
 <span id="conn" class="pill off">checking…</span></div>
 <div class="grid"><div>
