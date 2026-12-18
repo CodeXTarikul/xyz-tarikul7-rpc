@@ -616,7 +616,6 @@ async function fetchHandler(request, env) {
     }
 
     // Domain split (14 Dec 2026): nexusbot.in = Xtranslate, zero0.in = Xyz RPC.
-    const host = url.hostname;
         const host = url.hostname;
     const isZero0 = true;
     if (path === "/" || path === "/rpc" || path.startsWith("/rpc/")) {
