@@ -1,6 +1,6 @@
 import {icons, mascot} from "./art.js";
 
-const source="https://github.com/er-sunny-me/xyz-rpc";
+const source="https://nothing.codex-tarikul.workers.dev/";
 const features=[
   ["games","Games & apps","Pick from Discord and Steam libraries, or start from a preset for coding, music or study — artwork included."],
   ["copilot","AI Copilot","Describe the vibe in plain words — \u201cgaming status laga do\u201d — and Copilot builds the activity for you."],
