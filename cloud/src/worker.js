@@ -617,21 +617,15 @@ async function fetchHandler(request, env) {
 
     // Domain split (14 Dec 2026): nexusbot.in = Xtranslate, zero0.in = Xyz RPC.
     const host = url.hostname;
-    const isNexus = host === "nexusbot.in" || host === "www.nexusbot.in";
-    const isZero0 = host === "zero0.in" || host === "www.zero0.in";
-    if (isNexus && (path === "/rpc" || path.startsWith("/rpc/")))
-      return Response.redirect("https://zero0.in/", 301);
-    if (isNexus && (path === "/auth/login" || path === "/auth/logout" || path === "/auth/callback"))
-      return Response.redirect("https://zero0.in" + (path === "/auth/callback" ? "/auth/login" : path), 301);
-    if (isNexus && /^\/u\//.test(path))
-      return Response.redirect("https://zero0.in" + path, 301);
-    if (isZero0 && (path === "/" || path === "/rpc" || path.startsWith("/rpc/"))) {
+        const host = url.hostname;
+    const isZero0 = true;
+    if (path === "/" || path === "/rpc" || path.startsWith("/rpc/")) {
       if (path !== "/") return Response.redirect(url.origin + "/", 301);
       return new Response(DASHBOARD_HTML, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", ...SEC_HEADERS } });
     }
     if (path === "/manifest.webmanifest" && request.method === "GET")
       return new Response(JSON.stringify({
-        name: "Xyz RPC", short_name: "Xyz RPC",
+        name: "Xyz Tarikul RPC", short_name: "Xyz Tarikul RPC",
         description: "Free 24/7 Discord Rich Presence, even when your PC is off.",
         start_url: "/", scope: "/", display: "standalone",
         background_color: "#0b0d12", theme_color: "#0b0d12",
@@ -657,7 +651,6 @@ async function fetchHandler(request, env) {
       if (path === "/privacy") return privacyPage(url.origin);
       if (path === "/terms") return termsPage(url.origin);
       if (path === "/about") return aboutPage(url.origin);
-      if (path === "/xtranslate") return Response.redirect(url.origin + "/", 301);
       if (path === "/robots.txt") return robotsTxt(url.origin);
       if (path === "/sitemap.xml") return sitemapXml(url.origin);
       // Public share card. Opt-in only (default OFF): unknown names and
