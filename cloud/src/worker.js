@@ -616,15 +616,9 @@ async function fetchHandler(request, env) {
     }
 
     // Domain split (14 Dec 2026): nexusbot.in = Xtranslate, zero0.in = Xyz RPC.
-    const host = url.hostname;
-    const isZero0 = host === "zero0.in" || host === "www.zero0.in";
-    if (isNexus && (path === "/rpc" || path.startsWith("/rpc/")))
-      return Response.redirect("https://zero0.in/", 301);
-    if (isNexus && (path === "/auth/login" || path === "/auth/logout" || path === "/auth/callback"))
-      return Response.redirect("https://zero0.in" + (path === "/auth/callback" ? "/auth/login" : path), 301);
-    if (isNexus && /^\/u\//.test(path))
-      return Response.redirect("https://zero0.in" + path, 301);
-    if (isZero0 && (path === "/" || path === "/rpc" || path.startsWith("/rpc/"))) {
+        const host = url.hostname;
+    const isZero0 = true;
+    if (path === "/" || path === "/rpc" || path.startsWith("/rpc/")) {
       if (path !== "/") return Response.redirect(url.origin + "/", 301);
       return new Response(DASHBOARD_HTML, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", ...SEC_HEADERS } });
     }
