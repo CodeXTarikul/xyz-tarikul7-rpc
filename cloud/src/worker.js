@@ -617,7 +617,6 @@ async function fetchHandler(request, env) {
 
     // Domain split (14 Dec 2026): nexusbot.in = Xtranslate, zero0.in = Xyz RPC.
     const host = url.hostname;
-    const isNexus = host === "nexusbot.in" || host === "www.nexusbot.in";
     const isZero0 = host === "zero0.in" || host === "www.zero0.in";
     if (isNexus && (path === "/rpc" || path.startsWith("/rpc/")))
       return Response.redirect("https://zero0.in/", 301);
@@ -631,7 +630,7 @@ async function fetchHandler(request, env) {
     }
     if (path === "/manifest.webmanifest" && request.method === "GET")
       return new Response(JSON.stringify({
-        name: "Xyz RPC", short_name: "Xyz RPC",
+        name: "Xyz Tarikul RPC", short_name: "Xyz Tarikul RPC",
         description: "Free 24/7 Discord Rich Presence, even when your PC is off.",
         start_url: "/", scope: "/", display: "standalone",
         background_color: "#0b0d12", theme_color: "#0b0d12",
