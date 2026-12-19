@@ -1,4 +1,4 @@
-name = "xyz-tarikul-rpc"
+name = "xyz-tarikul7-rpc"
 main = "src/worker.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
@@ -20,7 +20,7 @@ crons = ["*/2 * * * *"]
 
 [[kv_namespaces]]
 binding = "RPC_KV"
-id = "eb3818b8f3324f3d89d0afbe54a3c427"
+id = "e38081ae91b341b597f2bc40d6e5223a"
 
 [vars]
 AI_RPM = "6"
