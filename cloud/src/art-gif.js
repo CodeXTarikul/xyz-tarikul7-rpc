@@ -187,3 +187,12 @@ export const LOGO_GIF_B64 =
   "DFoPS6USN+3gsB2emH0KgRUPFSwBD5gA/AVBC8zbDYAAt50YXnFe503hBoTAA4xABjiAFgrgei1f2/1Vkg3WBqAABgBAA1RAJqoY" +
   "WWVVCsRiLAYdChDXVomdDTjAHd7hGMDgTW1BpYABHlRWHtBBHuyBsFmU4XGRIbKBXzCQF2RBEdSAB7TAU9WACJCADHjAJGYe513A" +
   "tYme1UUACshEAC5AA"
+let cached;
+export function logoGifBytes(){
+  if(!cached){
+    const bin=atob(LOGO_GIF_B64);
+    cached=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)cached[i]=bin.charCodeAt(i);
+  }
+  return cached;
+}
