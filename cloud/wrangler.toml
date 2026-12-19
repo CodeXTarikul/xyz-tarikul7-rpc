@@ -25,6 +25,9 @@ id = "e38081ae91b341b597f2bc40d6e5223a"
 [vars]
 AI_RPM = "6"
 AI_RPD = "60"
+DISCORD_CLIENT_ID = "1573217277116153897"
+SESSION_SECRET = "ZGmGCbjBsSi2PGpfhfNE3OnlhSSjaAuGzi1GHXyQ6YHkhL1p"
+OWNER_DISCORD_ID = "1428283303517098087"
 # Optional: override OAuth scopes. Default is "openid sdk.social_layer_presence"
 # (activities.write is no longer available to new Discord apps).
 # DISCORD_SCOPES = "openid sdk.social_layer_presence"
